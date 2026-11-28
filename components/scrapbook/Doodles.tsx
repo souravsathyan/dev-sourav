@@ -108,3 +108,19 @@ export function CoffeeRingDoodle({ className }: { className?: string }) {
     </svg>
   )
 }
+
+export function PushpinDoodle({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox='0 0 48 56'
+      fill='none'
+      className={className}
+      aria-hidden='true'
+    >
+      <path d='M24 34 L20 50' stroke='#4b453d' strokeWidth='3' strokeLinecap='round' />
+      <ellipse cx='24' cy='28' rx='13' ry='7' fill='#e05a47' stroke='#1f1d1a' strokeWidth='2.2' />
+      <path d='M16 26 L18 14 H30 L32 26 Z' fill='#e05a47' stroke='#1f1d1a' strokeWidth='2.2' strokeLinejoin='round' />
+      <ellipse cx='24' cy='14' rx='9' ry='5' fill='#fca5a5' stroke='#1f1d1a' strokeWidth='2.2' />
+    </svg>
+  )
+}

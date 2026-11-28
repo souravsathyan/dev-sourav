@@ -1,11 +1,23 @@
+'use client'
+
+import React, { useState } from 'react'
 import { timelineData } from '@/lib/timelineData'
 import TimelineItem from './timeline-item'
+import ExperienceBottomSheet from './ExperienceBottomSheet'
 import { PaperclipDoodle } from '../scrapbook/Doodles'
 
 export default function ExperienceTimeline() {
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
+  const selectedItem =
+    selectedIndex !== null ? timelineData[selectedIndex] : null
+
+  const handleClose = () => {
+    setSelectedIndex(null)
+  }
+
   return (
     <section className='mt-16 pb-16'>
-      <div className='mb-8 flex items-baseline gap-3'>
+      <div className='mb-8 flex flex-wrap items-baseline gap-3'>
         <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
           Work Notebook
         </h2>
@@ -14,14 +26,12 @@ export default function ExperienceTimeline() {
         </span>
       </div>
 
-      <div className='ruled-notebook relative rounded-sm pl-12 pr-6 py-8 sm:pl-16'>
-        {/* Red notebook margin line */}
+      <div className='ruled-notebook relative rounded-sm py-8 pl-12 pr-6 sm:pl-16'>
         <div className='pointer-events-none absolute inset-y-0 left-9 w-[2px] bg-[#f4a698]/60 sm:left-12' />
 
-        {/* Spiral wire rings */}
         <div
           aria-hidden='true'
-          className='pointer-events-none absolute -left-2.5 inset-y-6 flex flex-col justify-between'
+          className='pointer-events-none absolute inset-y-6 -left-2.5 flex flex-col justify-between'
         >
           {Array.from({ length: 9 }).map((_, idx) => (
             <div
@@ -35,10 +45,21 @@ export default function ExperienceTimeline() {
 
         <ul className='space-y-8'>
           {timelineData.map((item, index) => (
-            <TimelineItem key={item.text} item={item} index={index} />
+            <TimelineItem
+              key={item.text}
+              item={item}
+              index={index}
+              onSelect={setSelectedIndex}
+            />
           ))}
         </ul>
       </div>
+
+      <ExperienceBottomSheet
+        item={selectedItem}
+        index={selectedIndex ?? 0}
+        onClose={handleClose}
+      />
     </section>
   )
 }

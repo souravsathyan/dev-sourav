@@ -32,7 +32,7 @@ export default function Projects({
                 rotation
               )}
             >
-              <div className='relative h-44 w-full overflow-hidden bg-[#efe8da]'>
+              <div className='comic-halftone relative h-44 w-full overflow-hidden bg-[#efe8da]'>
                 <Image
                   src={imageUrl}
                   alt={project.title ?? project.slug}

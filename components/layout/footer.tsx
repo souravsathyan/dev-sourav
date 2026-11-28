@@ -1,6 +1,39 @@
 import React from 'react'
 import Link from 'next/link'
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa'
+
+function GitHubDoodle() {
+  return (
+    <svg viewBox='0 0 40 40' fill='none' className='h-8 w-8' aria-hidden='true'>
+      <circle cx='20' cy='20' r='17' fill='#fef3c7' stroke='#1f1d1a' strokeWidth='2.2' />
+      <path
+        d='M13 15 L11 9 L16 12 C18 11.4 22 11.4 24 12 L29 9 L27 15 C29 17 29.5 20.5 28 23.5 C26.5 26 24 27 22 27.3 C22.8 28 23 29.2 23 30.8 V34 M17 34 V30.8 C17 29.2 17.2 28 18 27.3 C16 27 13.5 26 12 23.5 C10.5 20.5 11 17 13 15 Z'
+        fill='#1f1d1a'
+      />
+      <path d='M17 30.5 C13.5 31.5 12 29 10.5 28' stroke='#1f1d1a' strokeWidth='2' strokeLinecap='round' />
+    </svg>
+  )
+}
+
+function LinkedInDoodle() {
+  return (
+    <svg viewBox='0 0 40 40' fill='none' className='h-8 w-8' aria-hidden='true'>
+      <rect x='4' y='4' width='32' height='32' rx='8' fill='#dbeafe' stroke='#1f1d1a' strokeWidth='2.2' />
+      <circle cx='12.5' cy='13' r='2.3' fill='#1f1d1a' />
+      <path d='M12.5 18 V29' stroke='#1f1d1a' strokeWidth='3.2' strokeLinecap='round' />
+      <path d='M19 29 V18 M19 22 C19 18.5 26 17.5 27.5 21.5 V29' stroke='#1f1d1a' strokeWidth='3.2' strokeLinecap='round' strokeLinejoin='round' />
+    </svg>
+  )
+}
+
+function MailDoodle() {
+  return (
+    <svg viewBox='0 0 40 40' fill='none' className='h-8 w-8' aria-hidden='true'>
+      <rect x='4' y='8' width='32' height='24' rx='4' fill='#fdece8' stroke='#1f1d1a' strokeWidth='2.2' />
+      <path d='M5 10 L20 22 L35 10' stroke='#e05a47' strokeWidth='2.4' strokeLinecap='round' strokeLinejoin='round' />
+      <path d='M5 30 L14 21 M35 30 L26 21' stroke='#1f1d1a' strokeWidth='2' strokeLinecap='round' />
+    </svg>
+  )
+}
 
 function Footer() {
   return (
@@ -43,30 +76,30 @@ function Footer() {
             target='_blank'
             rel='noopener noreferrer'
             aria-label='GitHub'
-            className='rounded-full border border-[#d8cfc0] bg-[#fffdf8] p-2.5 text-[#1f1d1a] shadow-sm transition-transform hover:-translate-y-0.5 hover:text-[#e05a47]'
+            className='sticker-diecut -rotate-3 rounded-full bg-[#fffdf8] p-1.5 transition-transform hover:rotate-0 hover:scale-110'
           >
-            <FaGithub className='h-5 w-5' />
+            <GitHubDoodle />
           </a>
           <a
             href='https://www.linkedin.com/in/sourav-sathyan/'
             target='_blank'
             rel='noopener noreferrer'
             aria-label='LinkedIn'
-            className='rounded-full border border-[#d8cfc0] bg-[#fffdf8] p-2.5 text-[#1f1d1a] shadow-sm transition-transform hover:-translate-y-0.5 hover:text-[#e05a47]'
+            className='sticker-diecut rotate-2 rounded-xl bg-[#fffdf8] p-1.5 transition-transform hover:rotate-0 hover:scale-110'
           >
-            <FaLinkedin className='h-5 w-5' />
+            <LinkedInDoodle />
           </a>
           <a
             href='mailto:souravksathyan2@gmail.com'
             aria-label='Email'
-            className='rounded-full border border-[#d8cfc0] bg-[#fffdf8] p-2.5 text-[#1f1d1a] shadow-sm transition-transform hover:-translate-y-0.5 hover:text-[#e05a47]'
+            className='sticker-diecut -rotate-2 rounded-xl bg-[#fffdf8] p-1.5 transition-transform hover:rotate-0 hover:scale-110'
           >
-            <FaEnvelope className='h-5 w-5' />
+            <MailDoodle />
           </a>
         </div>
 
         <p className='mt-6 text-xs text-[#7c7469]'>
-          &copy; 2026 Sourav K Sathyan. Crafted with paper &amp; code.
+          &copy; 2026 Sourav K Sathyan. Crafted with coffee, Antigravity &amp; AI.
         </p>
       </div>
     </footer>

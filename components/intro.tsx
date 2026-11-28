@@ -6,9 +6,8 @@ import React, { useState } from 'react'
 import animeAvatar from '@/public/images/authors/anime-avatar.jpg'
 import realPhoto from '@/public/images/authors/me.jpeg'
 import {
-  CoffeeRingDoodle,
-  CurlyArrowDoodle,
   PaperclipDoodle,
+  PushpinDoodle,
   SquiggleUnderline,
   StarburstDoodle
 } from './scrapbook/Doodles'
@@ -23,8 +22,6 @@ function Intro() {
 
   return (
     <section className='relative pb-16 pt-4'>
-      <CoffeeRingDoodle className='absolute -right-8 -top-6 h-32 w-32' />
-
       <div className='grid grid-cols-1 items-center gap-12 md:grid-cols-12'>
         {/* Left: Scrapbook Collage Note */}
         <div className='relative space-y-6 md:col-span-7'>
@@ -32,6 +29,11 @@ function Intro() {
             <DraggableSticker initialRotate={-2}>
               <span className='sticker-diecut inline-block rounded-full bg-[#fef3c7] px-3.5 py-1 font-hand text-lg font-bold text-[#5c4813]'>
                 Thrissur, Kerala · Head of App Dept
+              </span>
+            </DraggableSticker>
+            <DraggableSticker initialRotate={2}>
+              <span className='sticker-diecut inline-block rounded-full bg-[#dbeafe] px-3.5 py-1 font-hand text-lg font-bold text-[#1e3a8a]'>
+                3+ Years Experience
               </span>
             </DraggableSticker>
             <DraggableSticker initialRotate={3}>
@@ -77,15 +79,22 @@ function Intro() {
               href='/contact'
               className='rounded-sm border border-[#d8cfc0] bg-[#fffdf8] px-5 py-2.5 text-sm font-medium text-[#1f1d1a] shadow-[3px_3px_0px_rgba(31,29,26,0.12)] transition-transform hover:-translate-y-0.5'
             >
-              Send a Postcard
+              Get in Touch
             </Link>
-            <CurlyArrowDoodle className='hidden h-12 w-24 md:block' />
           </div>
         </div>
 
         {/* Right: Interactive Polaroid (Anime Avatar <-> Real Photo) */}
         <div className='relative flex justify-center md:col-span-5'>
           <StarburstDoodle className='absolute -left-2 -top-4 z-20 h-10 w-10' />
+          <PushpinDoodle className='pointer-events-none absolute -top-5 right-6 z-30 h-11 w-10 rotate-12 drop-shadow-sm' />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src='/Doodle/Arrow-1.png'
+            alt=''
+            aria-hidden='true'
+            className='pointer-events-none absolute -bottom-8 -left-4 z-20 hidden h-12 w-16 -rotate-12 object-contain opacity-75 md:block'
+          />
           <div className='washi-tape absolute -top-3 left-1/2 z-20 h-6 w-24 -translate-x-1/2 -rotate-2' />
 
           <button
@@ -106,7 +115,7 @@ function Intro() {
             </div>
             <div className='mt-3 flex items-center justify-between px-1'>
               <p className='font-hand text-xl text-[#3b352d]'>
-                {showRealPhoto ? 'Sourav' : 'Sourav'}
+                {showRealPhoto ? 'Sourav K Sathyan' : 'Sourav K Sathyan'}
               </p>
               <span className='rounded-full bg-[#fef3c7] px-2 py-0.5 font-hand text-sm text-[#5c4813]'>
                 tap to flip
