@@ -1,15 +1,11 @@
-'use client'
-
 import './globals.css'
 import Providers from '@/components/providers'
 import Header from '@/components/layout/header'
 import Footer from '@/components/layout/footer'
 import { cn } from '@/lib/utils'
-import { Inter, Playfair_Display } from 'next/font/google'
-import { usePathname } from 'next/navigation'
-import { useState } from 'react'
-import SplashScreen from '@/components/SplashScreen'
+import { Inter, Playfair_Display, Caveat } from 'next/font/google'
 import SpeedDial from '@/components/SpeedDIal'
+import type { Metadata } from 'next'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -21,34 +17,37 @@ const playfair = Playfair_Display({
   variable: '--font-serif'
 })
 
+const caveat = Caveat({
+  subsets: ['latin'],
+  variable: '--font-hand'
+})
+
+export const metadata: Metadata = {
+  title: 'Sourav K Sathyan — Senior React Native Developer & Team Lead',
+  description:
+    'Scrapbook portfolio of Sourav K Sathyan, Senior React Native Developer and Team Lead based in Kerala, India.'
+}
+
 export default function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const pathName = usePathname()
-  const isHome = pathName === '/'
-  const [isLoading, setIsLoading] = useState(isHome)
   return (
-    <html lang='en' suppressHydrationWarning>
+    <html lang='en'>
       <body
         className={cn(
-          'flex min-h-screen flex-col font-sans antialiased',
+          'paper-dot-grid flex min-h-screen flex-col font-sans text-foreground antialiased',
           inter.variable,
-          playfair.variable
+          playfair.variable,
+          caveat.variable
         )}
       >
         <Providers>
-          {isLoading && isHome ? (
-            <SplashScreen finishLoading={() => setIsLoading(false)} />
-          ) : (
-            <>
-              <Header />
-              <main className='grow'>{children}</main>
-              <SpeedDial />
-              <Footer />
-            </>
-          )}
+          <Header />
+          <main className='grow pt-20'>{children}</main>
+          <SpeedDial />
+          <Footer />
         </Providers>
       </body>
     </html>

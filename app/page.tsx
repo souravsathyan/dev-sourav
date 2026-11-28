@@ -8,13 +8,13 @@ import SkillsList from '@/components/skills/skills'
 
 function Home() {
   return (
-    <section className='py-24'>
-      <div className='container max-w-4xl'>
+    <section className='py-12 md:py-16'>
+      <div className='container max-w-5xl'>
         <Intro />
-        <RecentPosts />
+        <RecentProjects />
         <ExperienceTimline />
         <SkillsList />
-        <RecentProjects />
+        <RecentPosts />
         {/* <NewsLetterForm /> */}
       </div>
     </section>

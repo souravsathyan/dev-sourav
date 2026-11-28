@@ -19,7 +19,8 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-sans)', ...fontFamily.sans],
-        serif: ['var(--font-serif)', ...fontFamily.serif]
+        serif: ['var(--font-serif)', ...fontFamily.serif],
+        hand: ['var(--font-hand)', 'cursive']
       },
       colors: {
         background: 'hsl(var(--background))',

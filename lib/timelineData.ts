@@ -11,36 +11,60 @@ export type TimelineData = {
 
 export const timelineData: TimelineData[] = [
   {
-    text: 'Fernweh DomainEnroll Pvt Ltd.',
-    position: 'Full Stack Developer',
-    location: 'Kochi, Ernakulam, Kerala',
+    text: 'CodeSap',
+    position: 'Senior React Native Developer, Team Lead',
+    location: 'Kerala, India',
+    startDate: '03/2026',
+    endDate: 'Present',
+    totalExp: 'Promoted from Junior RN Dev (09/2025 - 03/2026)',
     achievement: [
-      'Gained expertise in React Native, leading to the end-to-end development of two new mobile applications and contributions to five others',
-      'Cross-functional collaboration with the digital marketing team for Instagram Reel content creation.'
+      'Lead a team of 6 React Native developers; run interviews, code reviews, performance reviews, and iOS/Android production releases.',
+      'Kept production apps at 60 FPS using Flashlight profiling, React Compiler, FlashList sliding-window preloading, and TanStack Query.',
+      'Optimized an LMS exam app for 2,800+ students and built an internal Next.js + Prisma evaluation dashboard for HR.',
+      'Introduced Husky, lint-staged, React Doctor, feature-based architecture, and environment-based Git release workflows.'
     ],
-    startDate: 'February 2024',
-    endDate: 'present',
-    skills: ['React Native', 'MERN', 'Git Version Control']
+    skills: [
+      'React Native',
+      'TypeScript',
+      'TanStack Query',
+      'FlashList',
+      'Next.js',
+      'Team Leadership'
+    ]
   },
   {
-    text: 'Freelance Developer',
+    text: 'Freelance App Developer',
+    position: 'Mobile & Full Stack Developer',
+    location: 'Kerala, India',
+    startDate: '03/2025',
+    endDate: '11/2025',
+    achievement: [
+      'Published a React Native app to the Apple App Store, handling app signing, certificates, and provisioning profiles.',
+      'Built custom web applications with the MERN stack.'
+    ],
+    skills: ['React Native', 'App Store Release', 'MERN Stack']
+  },
+  {
+    text: 'Fernweh DomainEnroll Pvt Ltd',
     position: 'Full Stack Developer',
-    location: 'Kochi, Ernakulam, Kerala',
-    startDate: 'March 2025',
-    endDate: 'present',
-    skills: ['React Native', 'MERN']
+    location: 'Ernakulam, Kerala',
+    startDate: '02/2024',
+    endDate: '08/2025',
+    achievement: [
+      'Contributed to production React Native projects, including an app published on the Google Play Store.'
+    ],
+    skills: ['React Native', 'MERN', 'Google Play Release']
   },
   {
     text: 'Brototype',
-    position: 'Web Developer Trainee',
-    startDate: 'October 2022',
-    endDate: 'October 2023',
-    totalExp: '1 year',
+    position: 'Full Stack Developer Trainee',
     location: 'Ernakulam, Kerala',
+    startDate: '10/2022',
+    endDate: '10/2023',
+    totalExp: '1 year',
     achievement: [
-      'Developed Ecommerce Web Application which offers a seamless journey for users—complete with a sleek shopping cart, wishlists, secure order placement, and hassle-free online payments',
-      'Admin Dashboard for Ecommerce App '
+      'Completed intensive MERN stack training and built an e-commerce application with Razorpay payments and wallet system.'
     ],
-    skills: ['MEARN', 'Html', 'CSS', 'JS', 'TypeScript']
+    skills: ['MongoDB', 'Express', 'React', 'Node.js', 'TypeScript']
   }
 ]

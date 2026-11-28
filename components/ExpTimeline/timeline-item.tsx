@@ -1,75 +1,70 @@
-'use client'
-import { ChevronRightIcon } from '@radix-ui/react-icons'
 import React from 'react'
-import { motion } from 'framer-motion'
-
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle
-} from '../ui/card'
 import { TimelineData } from '@/lib/timelineData'
+import { cn } from '@/lib/utils'
 
 type ItemProps = {
   item: TimelineData
+  index: number
 }
 
-const TimelineItem = ({ item }: ItemProps) => {
+const tapeClasses = ['washi-tape', 'washi-tape-mint', 'washi-tape-coral']
+
+const TimelineItem = ({ item, index }: ItemProps) => {
+  const isEven = index % 2 === 0
+  const tapeClass = tapeClasses[index % tapeClasses.length]
+
   return (
-    <motion.li
-      className='relative'
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: 'easeIn' }}
+    <li
+      className={cn(
+        'paper-card relative rounded-sm p-6 transition-transform duration-200 hover:rotate-0',
+        isEven ? '-rotate-1' : 'rotate-1'
+      )}
     >
-      <ChevronRightIcon className='absolute -left-[9px] top-2.5 h-5 w-5' />
-      <Card className='ml-4 max-w-screen-sm border-black/10 text-black dark:border-white/10 dark:text-white'>
-        <CardHeader>
-          <CardTitle className='text-lg'>{item.text}</CardTitle>
-          <CardDescription className='mt-1 text-sm text-gray-600 dark:text-gray-300'>
-            {item.position} | {item.location}
-          </CardDescription>
-          <CardDescription className='mt-1 text-sm text-gray-600 dark:text-gray-300'>
-            {item.startDate} - {item.endDate}
-            {item.totalExp && ` (${item.totalExp})`}
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          {item.achievement && (
-            <div className='mt-2'>
-              <h4 className='text-sm font-medium'>Achievements:</h4>
-              <ul className='mt-1 list-disc pl-5 text-sm'>
-                {item.achievement.map((ach, index) => (
-                  <li
-                    key={index}
-                    className='text-sm font-light text-muted-foreground'
-                  >
-                    {ach}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-          {item.skills && (
-            <div className='mt-4'>
-              <h4 className='text-sm font-medium'>Skills:</h4>
-              <div className='mt-1 flex flex-wrap gap-2'>
-                {item.skills.map((skill, index) => (
-                  <span
-                    key={index}
-                    className='inline-block rounded-full bg-gray-100 px-2 py-1 text-xs font-medium text-gray-800 dark:bg-gray-700 dark:text-gray-200'
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
-    </motion.li>
+      <div
+        className={cn(
+          'absolute -top-3 left-8 h-5 w-20 -rotate-3',
+          tapeClass
+        )}
+      />
+
+      <div className='flex flex-wrap items-start justify-between gap-2'>
+        <div>
+          <h3 className='font-serif text-xl font-bold text-[#1f1d1a]'>
+            {item.text}
+          </h3>
+          <p className='text-sm font-medium text-[#e05a47]'>{item.position}</p>
+        </div>
+        <span className='rounded-sm border border-[#d8cfc0] bg-[#faf6ee] px-2.5 py-0.5 font-hand text-base text-[#5a534a]'>
+          {item.startDate} – {item.endDate}
+        </span>
+      </div>
+
+      <p className='mt-1 text-xs text-[#7c7469]'>
+        {item.location}
+        {item.totalExp ? ` · ${item.totalExp}` : ''}
+      </p>
+
+      {item.achievement && (
+        <ul className='mt-4 list-disc space-y-1.5 pl-4 text-sm text-[#4b453d]'>
+          {item.achievement.map((ach, achIndex) => (
+            <li key={achIndex}>{ach}</li>
+          ))}
+        </ul>
+      )}
+
+      {item.skills && (
+        <div className='mt-4 flex flex-wrap gap-1.5'>
+          {item.skills.map((skill, skillIndex) => (
+            <span
+              key={skillIndex}
+              className='rounded-sm border border-[#d8cfc0] bg-[#fef9eb] px-2 py-0.5 text-xs font-medium text-[#4b453d]'
+            >
+              {skill}
+            </span>
+          ))}
+        </div>
+      )}
+    </li>
   )
 }
 

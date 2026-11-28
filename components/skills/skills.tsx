@@ -1,101 +1,124 @@
-'use client'
-import { InfiniteMovingCards } from './InfiniteMovingCard'
-import { FaHtml5, FaCss3Alt, FaReact, FaNodeJs } from 'react-icons/fa'
-import {
-  SiJavascript,
-  SiMongodb,
-  SiExpress,
-  SiNextdotjs,
-  SiRedux,
-  SiReactquery
-} from 'react-icons/si'
-import { BsRobot } from 'react-icons/bs'
+import React from 'react'
 import { IconType } from 'react-icons/lib'
+import { cn } from '@/lib/utils'
 
-/**
- *
- *
- * @export
- * @return {*}
- */
 export type Skill = {
   name: string
   Icon: IconType
   color?: string
 }
 
-export const skillList: Skill[] = [
+type SkillGroup = {
+  title: string
+  noteColor: string
+  tapeColor: string
+  items: string[]
+}
+
+const skillGroups: SkillGroup[] = [
   {
-    name: 'React',
-    Icon: FaReact,
-    color: '#61DAFB'
+    title: 'Mobile',
+    noteColor: 'bg-[#fef3c7] border-[#ead78c]',
+    tapeColor: 'washi-tape-coral',
+    items: [
+      'React Native',
+      'TypeScript',
+      'JavaScript',
+      'Zustand',
+      'Redux',
+      'TanStack Query',
+      'FlashList',
+      'App Store & Play Store'
+    ]
   },
   {
-    name: 'HTML',
-    Icon: FaHtml5,
-    color: '#E34F26'
+    title: 'Web & Backend',
+    noteColor: 'bg-[#e6f6ee] border-[#b7e0cb]',
+    tapeColor: 'washi-tape',
+    items: [
+      'React.js',
+      'Next.js',
+      'Node.js',
+      'Express',
+      'MongoDB',
+      'REST APIs',
+      'Tailwind CSS',
+      'Material UI'
+    ]
   },
   {
-    name: 'CSS',
-    Icon: FaCss3Alt,
-    color: '#1572B6'
+    title: 'Tools & Quality',
+    noteColor: 'bg-[#fdece8] border-[#f0c2b8]',
+    tapeColor: 'washi-tape-mint',
+    items: [
+      'Git',
+      'Husky & lint-staged',
+      'React Doctor',
+      'Flashlight (FPS)',
+      'Docker',
+      'React Testing Library',
+      'Release Management',
+      'Code Review'
+    ]
   },
   {
-    name: 'JavaScript',
-    Icon: SiJavascript,
-    color: '#F7DF1E'
-  },
-  {
-    name: 'Node.js',
-    Icon: FaNodeJs,
-    color: '#339933'
-  },
-  {
-    name: 'MongoDB',
-    Icon: SiMongodb,
-    color: '#47A248'
-  },
-  {
-    name: 'Express',
-    Icon: SiExpress
-  },
-  {
-    name: 'Next.js',
-    Icon: SiNextdotjs
-  },
-  {
-    name: 'Redux',
-    Icon: SiRedux,
-    color: '#764ABC'
-  },
-  {
-    name: 'TanStack',
-    Icon: SiReactquery,
-    color: '#FF4154'
-  },
-  {
-    name: 'Prompt Engineering',
-    Icon: BsRobot,
-    color: '#6C63FF'
+    title: 'AI & Leadership',
+    noteColor: 'bg-[#eef2ff] border-[#c7d2fe]',
+    tapeColor: 'washi-tape',
+    items: [
+      'AI Agent Skills',
+      'Prompt Engineering',
+      'Team Leadership',
+      'Mentoring',
+      'Interviewing',
+      'Performance Reviews'
+    ]
   }
 ]
+
 export default function SkillsList() {
-  const firstRow = skillList.slice(0, skillList.length / 2)
-  const secondRow = skillList.slice(skillList.length / 2)
   return (
-    <section className='mt-12 pb-24'>
-      <h2 className='mb-6 text-2xl'>Skills</h2>
-      <div className='relative flex max-w-4xl flex-col items-center justify-center overflow-hidden rounded-md antialiased'>
-        <InfiniteMovingCards
-          items={firstRow}
-          direction='right'
-          speed='normal'
-        />
-        <InfiniteMovingCards
-          items={secondRow}
-          direction='left'
-          speed='normal'
-        />
+    <section className='mt-12 pb-16'>
+      <div className='mb-8 flex items-baseline gap-3'>
+        <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
+          Toolkit &amp; Stickers
+        </h2>
+        <span className='font-hand text-xl text-[#e05a47]'>
+          (things I build with)
+        </span>
+      </div>
+
+      <div className='grid grid-cols-1 gap-7 sm:grid-cols-2'>
+        {skillGroups.map((group, index) => (
+          <div
+            key={group.title}
+            className={cn(
+              'relative rounded-sm border p-6 shadow-[3px_4px_0px_rgba(31,29,26,0.08)]',
+              group.noteColor,
+              index % 2 === 0 ? '-rotate-1' : 'rotate-1'
+            )}
+          >
+            <div
+              className={cn(
+                'absolute -top-3 right-8 h-5 w-16 rotate-2',
+                group.tapeColor
+              )}
+            />
+            <h3 className='font-hand text-2xl font-bold text-[#1f1d1a]'>
+              {group.title}
+            </h3>
+            <div className='mt-3 flex flex-wrap gap-2'>
+              {group.items.map(skill => (
+                <span
+                  key={skill}
+                  className='rounded-sm border border-[#1f1d1a]/15 bg-[#fffdf8] px-2.5 py-1 text-xs font-medium text-[#2f2b25] shadow-sm'
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   )

@@ -1,7 +1,14 @@
 import { ProjectMetadata } from '@/lib/projects'
+import Image from 'next/image'
 import Link from 'next/link'
-import { Card, CardContent, CardFooter, CardTitle } from '../ui/card'
-import { Button } from '../ui/button'
+import { cn } from '@/lib/utils'
+
+const dummyProjectImages = [
+  'https://images.pexels.com/photos/1181244/pexels-photo-1181244.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/574071/pexels-photo-574071.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800',
+  'https://images.pexels.com/photos/1779487/pexels-photo-1779487.jpeg?auto=compress&cs=tinysrgb&w=800'
+]
 
 export default function Projects({
   projects
@@ -9,49 +16,59 @@ export default function Projects({
   projects: ProjectMetadata[]
 }) {
   return (
-    <ul className='grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'>
-      {projects.map(project => (
-        <li key={project.slug}>
-          <Link href={`/projects/${project.slug}`} className='block h-full'>
-            <Card className='group flex h-full flex-col p-6 transition-all duration-300 ease-in-out hover:shadow-md'>
-              <CardContent className='flex flex-1 flex-col space-y-4 p-0'>
-                <div className='relative flex-1'>
-                  {/* Summary */}
-                  <div className='transition-opacity duration-300 ease-in-out group-hover:opacity-0'>
-                    <CardTitle className='text-xl font-semibold'>
-                      {project.title}
-                    </CardTitle>
-                    <p className='mt-4 text-sm text-muted-foreground'>
-                      {project.summary}
-                    </p>
-                  </div>
+    <ul className='grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3'>
+      {projects.map((project, index) => {
+        const imageUrl =
+          dummyProjectImages[index % dummyProjectImages.length]
+        const rotation = index % 2 === 0 ? '-rotate-1' : 'rotate-1'
 
-                  {/* Tech Stack */}
-                  <div className='absolute top-0 flex flex-wrap gap-2 opacity-0 transition-opacity duration-300 ease-in-out group-hover:opacity-100'>
-                    {project.tech.map((skill, index) => (
+        return (
+          <li key={project.slug} className='relative'>
+            <div className='washi-tape absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 -rotate-2' />
+            <Link
+              href={`/projects/${project.slug}`}
+              className={cn(
+                'polaroid-frame group flex h-full flex-col transition-transform duration-200 hover:rotate-0',
+                rotation
+              )}
+            >
+              <div className='relative h-44 w-full overflow-hidden bg-[#efe8da]'>
+                <Image
+                  src={imageUrl}
+                  alt={project.title ?? project.slug}
+                  fill
+                  sizes='(max-width: 768px) 100vw, 33vw'
+                  className='object-cover transition-transform duration-300 group-hover:scale-105'
+                />
+              </div>
+
+              <div className='mt-4 flex flex-1 flex-col justify-between'>
+                <div>
+                  <h3 className='font-serif text-lg font-bold text-[#1f1d1a] group-hover:text-[#e05a47]'>
+                    {project.title}
+                  </h3>
+                  <p className='mt-1.5 line-clamp-3 text-sm text-[#5a534a]'>
+                    {project.summary}
+                  </p>
+                </div>
+
+                {project.tech.length > 0 && (
+                  <div className='mt-4 flex flex-wrap gap-1.5'>
+                    {project.tech.slice(0, 4).map((skill, skillIndex) => (
                       <span
-                        key={index}
-                        className='inline-block rounded-full bg-gray-500 px-2 py-1 text-xs font-medium text-gray-800 text-white dark:bg-gray-100 dark:text-gray-800'
+                        key={skillIndex}
+                        className='rounded-sm border border-[#d8cfc0] bg-[#faf6ee] px-2 py-0.5 text-xs font-medium text-[#4b453d]'
                       >
                         {skill}
                       </span>
                     ))}
                   </div>
-                </div>
-              </CardContent>
-
-              <CardFooter className='mt-6 flex items-center justify-end p-0'>
-                <Button
-                  size='sm'
-                  className='opacity-0 transition-opacity duration-300 group-hover:opacity-100'
-                >
-                  Explore
-                </Button>
-              </CardFooter>
-            </Card>
-          </Link>
-        </li>
-      ))}
+                )}
+              </div>
+            </Link>
+          </li>
+        )
+      })}
     </ul>
   )
 }

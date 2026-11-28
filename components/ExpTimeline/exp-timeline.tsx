@@ -3,17 +3,21 @@ import TimelineItem from './timeline-item'
 
 export default function ExperienceTimeline() {
   return (
-    <section className='mt-12 pb-24'>
-      <div>
-        <h2 className='mb-4 text-2xl font-bold'>My Experience</h2>
+    <section className='mt-16 pb-16'>
+      <div className='mb-8 flex items-baseline gap-3'>
+        <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
+          Work Scrapbook
+        </h2>
+        <span className='font-hand text-xl text-[#e05a47]'>
+          (experience &amp; milestones)
+        </span>
       </div>
-      <div className='scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 dark:scrollbar-thumb-gray-600 dark:scrollbar-track-gray-800 relative ml-4 max-h-[calc(100vh-100px)] overflow-y-auto border-l border-black pl-4 dark:border-white'>
-        <ul className='space-y-10'>
-          {timelineData.map(item => (
-            <TimelineItem key={item.text} item={item} />
-          ))}
-        </ul>
-      </div>
+
+      <ul className='grid grid-cols-1 gap-8 md:grid-cols-2'>
+        {timelineData.map((item, index) => (
+          <TimelineItem key={item.text} item={item} index={index} />
+        ))}
+      </ul>
     </section>
   )
 }

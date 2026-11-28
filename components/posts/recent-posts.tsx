@@ -12,19 +12,26 @@ import Posts from './posts'
 export default async function RecentPosts() {
   const posts = await getPosts(3)
   return (
-    <section className='mt-12 pb-24'>
+    <section className='mt-12 pb-16'>
       <div>
-        <h2 className='mb-4 text-2xl'>Recent Posts</h2>
-        <Posts posts={posts} />
-        <div className='flex justify-end'>
+        <div className='mb-6 flex items-baseline justify-between gap-3'>
+          <div className='flex items-baseline gap-3'>
+            <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
+              Field Notes
+            </h2>
+            <span className='font-hand text-xl text-[#e05a47]'>
+              (recent journal entries)
+            </span>
+          </div>
           <Link
             href='/posts'
-            className='mb-2 mt-2 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-sky-400/100'
+            className='inline-flex items-center gap-1.5 text-sm font-medium text-[#5a534a] hover:text-[#e05a47]'
           >
-            <span>All posts</span>
+            <span>All notes</span>
             <ArrowRightIcon />
           </Link>
         </div>
+        <Posts posts={posts} />
       </div>
     </section>
   )
