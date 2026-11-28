@@ -2,7 +2,9 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { Cross1Icon, HamburgerMenuIcon } from '@radix-ui/react-icons'
 import { cn } from '@/lib/utils'
 import { SquiggleUnderline } from '../scrapbook/Doodles'
 import HeaderPaperPlane from '../scrapbook/HeaderPaperPlane'
@@ -16,53 +18,165 @@ const navItems = [
 
 function Header() {
   const pathname = usePathname()
+  const [drawerOpen, setDrawerOpen] = useState(false)
+
+  useEffect(() => {
+    setDrawerOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!drawerOpen) return
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false)
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [drawerOpen])
+
+  const openDrawer = () => setDrawerOpen(true)
+  const closeDrawer = () => setDrawerOpen(false)
 
   return (
-    <header className='fixed inset-x-0 top-0 z-50 border-b border-dashed border-[#d8cfc0] bg-[#faf6ee]/90 py-4 backdrop-blur-sm'>
-      <nav className='container flex max-w-5xl items-center justify-between'>
-        <Link
-          href='/'
-          className='group relative inline-block font-hand text-3xl font-bold tracking-tight text-[#1f1d1a] transition-transform hover:-rotate-2'
-        >
-          Sourav<span className='text-[#e05a47]'>.</span>
-          <SquiggleUnderline className='absolute -bottom-1 left-0 h-2 w-full' />
-        </Link>
+    <>
+      <header className='fixed inset-x-0 top-0 z-50 border-b border-dashed border-[#d8cfc0] bg-[#faf6ee]/90 py-4 backdrop-blur-sm'>
+        <nav className='container flex max-w-5xl items-center justify-between'>
+          <Link
+            href='/'
+            className='group relative inline-block font-hand text-3xl font-bold tracking-tight text-[#1f1d1a] transition-transform hover:-rotate-2'
+          >
+            Sourav<span className='text-[#e05a47]'>.</span>
+            <SquiggleUnderline className='absolute -bottom-1 left-0 h-2 w-full' />
+          </Link>
 
-        <ul className='flex items-center gap-3 text-sm font-medium sm:gap-6'>
-          {navItems.map(item => {
-            const isActive =
-              item.href === '/'
-                ? pathname === '/'
-                : pathname.startsWith(item.href)
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    'relative inline-flex items-center justify-center px-3 py-1 transition-colors',
-                    isActive
-                      ? 'font-bold text-[#1f1d1a]'
-                      : 'text-[#6b655d] hover:text-[#1f1d1a]'
-                  )}
-                >
-                  {isActive && (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src='/Doodle/Circle.png'
-                      alt=''
-                      aria-hidden='true'
-                      className='pointer-events-none absolute -inset-x-2 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+16px)] object-fill opacity-85'
-                    />
-                  )}
-                  <span className='relative z-10'>{item.label}</span>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-      <HeaderPaperPlane />
-    </header>
+          {/* Desktop nav */}
+          <ul className='hidden items-center gap-6 text-sm font-medium sm:flex'>
+            {navItems.map(item => {
+              const isActive =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(item.href)
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      'relative inline-flex items-center justify-center px-3 py-1 transition-colors',
+                      isActive
+                        ? 'font-bold text-[#1f1d1a]'
+                        : 'text-[#6b655d] hover:text-[#1f1d1a]'
+                    )}
+                  >
+                    {isActive && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src='/Doodle/Circle.png'
+                        alt=''
+                        aria-hidden='true'
+                        className='pointer-events-none absolute -inset-x-2 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+16px)] object-fill opacity-85'
+                      />
+                    )}
+                    <span className='relative z-10'>{item.label}</span>
+                  </Link>
+                </li>
+              )
+            })}
+          </ul>
+
+          {/* Mobile drawer toggle */}
+          <button
+            type='button'
+            onClick={openDrawer}
+            aria-label='Open navigation menu'
+            aria-expanded={drawerOpen}
+            className='rounded-sm border border-[#d8cfc0] bg-[#fffdf8] p-2 text-[#1f1d1a] shadow-sm transition-transform active:scale-95 sm:hidden'
+          >
+            <HamburgerMenuIcon className='h-5 w-5' />
+          </button>
+        </nav>
+        <HeaderPaperPlane />
+      </header>
+
+      {/* Mobile Side Drawer rendered outside header so backdrop-blur doesn't clip fixed 100vh */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <div className='fixed inset-0 z-[70] sm:hidden'>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeDrawer}
+              className='fixed inset-0 bg-black/40 backdrop-blur-[2px]'
+            />
+
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              aria-label='Mobile navigation'
+              className='paper-dot-grid fixed inset-y-0 right-0 z-10 flex w-72 flex-col justify-between border-l-2 border-[#1f1d1a] p-6 shadow-2xl'
+            >
+              <div>
+                <div className='mb-10 flex items-center justify-between'>
+                  <div className='washi-tape h-5 w-20 -rotate-2' />
+                  <button
+                    type='button'
+                    onClick={closeDrawer}
+                    aria-label='Close navigation menu'
+                    className='rounded-full border border-[#d8cfc0] bg-[#fffdf8] p-2 text-[#1f1d1a] shadow-sm'
+                  >
+                    <Cross1Icon className='h-4 w-4' />
+                  </button>
+                </div>
+
+                <ul className='space-y-5'>
+                  {navItems.map(item => {
+                    const isActive =
+                      item.href === '/'
+                        ? pathname === '/'
+                        : pathname.startsWith(item.href)
+                    return (
+                      <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          onClick={closeDrawer}
+                          className={cn(
+                            'relative inline-flex items-center px-4 py-1.5 font-serif text-2xl transition-colors',
+                            isActive
+                              ? 'font-bold text-[#1f1d1a]'
+                              : 'text-[#6b655d] hover:text-[#1f1d1a]'
+                          )}
+                        >
+                          {isActive && (
+                            /* eslint-disable-next-line @next/next/no-img-element */
+                            <img
+                              src='/Doodle/Circle.png'
+                              alt=''
+                              aria-hidden='true'
+                              className='pointer-events-none absolute -inset-x-2 -inset-y-1 h-[calc(100%+8px)] w-[calc(100%+16px)] object-fill opacity-85'
+                            />
+                          )}
+                          <span className='relative z-10'>{item.label}</span>
+                        </Link>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+
+              <div className='border-t border-dashed border-[#d8cfc0] pt-4'>
+                <p className='font-hand text-lg text-[#e05a47]'>
+                  Sourav K Sathyan · Kerala
+                </p>
+                <p className='text-xs text-[#6b655d]'>
+                  Senior React Native Developer
+                </p>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
+    </>
   )
 }
 

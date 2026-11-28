@@ -4,7 +4,7 @@ import React from 'react'
 
 function ContactPage() {
   return (
-    <section className='relative min-h-screen pb-24 pt-16 sm:pt-24'>
+    <section className='relative min-h-screen pb-24 pt-6 sm:pt-8'>
       <SideDoodles variant='contact' />
       <div className='container relative z-10 max-w-3xl'>
         <div className='mb-8 flex flex-wrap items-baseline gap-3'>

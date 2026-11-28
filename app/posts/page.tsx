@@ -7,7 +7,7 @@ async function PostsPage() {
   const posts = await getPosts()
 
   return (
-    <section className='relative min-h-screen pb-24 pt-12 sm:pt-16'>
+    <section className='relative min-h-screen pb-24 pt-6 sm:pt-8'>
       <SideDoodles variant='journal' />
       <div className='container relative z-10 max-w-3xl'>
         <div className='mb-10 flex flex-wrap items-baseline gap-3'>

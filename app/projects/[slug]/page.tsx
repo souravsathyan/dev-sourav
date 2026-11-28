@@ -52,7 +52,7 @@ export default async function Project({
       : dummyProjectImages[fallbackIndex % dummyProjectImages.length]
 
   return (
-    <section className='pb-24 pt-14 sm:pt-20'>
+    <section className='pb-24 pt-6 sm:pt-8'>
       <div className='container max-w-4xl'>
         <Link
           href='/projects'

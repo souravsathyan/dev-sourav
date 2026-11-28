@@ -9,7 +9,7 @@ import SideDoodles from '@/components/scrapbook/SideDoodles'
 
 function Home() {
   return (
-    <section className='relative py-12 md:py-16'>
+    <section className='relative pb-12 pt-4 md:pb-16 md:pt-6'>
       <SideDoodles />
       <div className='container relative z-10 max-w-5xl'>
         <Intro />

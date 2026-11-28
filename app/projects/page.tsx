@@ -5,7 +5,7 @@ import { getProjects } from '@/lib/projects'
 export default async function ProjectPage() {
   const projects = await getProjects()
   return (
-    <section className='relative min-h-screen pb-24 pt-12 sm:pt-16'>
+    <section className='relative min-h-screen pb-24 pt-6 sm:pt-8'>
       <SideDoodles variant='projects' />
       <div className='container relative z-10 max-w-5xl'>
         <div className='mb-10 flex flex-wrap items-baseline gap-3'>

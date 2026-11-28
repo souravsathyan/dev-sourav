@@ -3,11 +3,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 
 const HORIZONTAL_WAVE_PATH =
-  'M 0 24 Q 120 4, 240 24 T 480 24 T 720 24 T 960 24 T 1200 24 T 1440 24'
+  'M 0 18 Q 180 11, 360 18 T 720 18 T 1080 18 T 1440 18'
 
 export default function HeaderPaperPlane() {
   const pathRef = useRef<SVGPathElement>(null)
-  const [planePos, setPlanePos] = useState({ x: 0, y: 24, angle: 0 })
+  const [planePos, setPlanePos] = useState({ x: 0, y: 18, angle: 0 })
   const [dashState, setDashState] = useState({ total: 1500, offset: 1500 })
 
   useEffect(() => {
@@ -49,12 +49,12 @@ export default function HeaderPaperPlane() {
   return (
     <div
       aria-hidden='true'
-      className='pointer-events-none absolute inset-x-0 top-full z-40 h-12 overflow-visible'
+      className='pointer-events-none absolute inset-x-0 top-full z-40 h-9 overflow-visible'
     >
       <svg
-        viewBox='0 0 1440 48'
+        viewBox='0 0 1440 36'
         fill='none'
-        className='h-12 w-full overflow-visible'
+        className='h-9 w-full overflow-visible'
         preserveAspectRatio='none'
       >
         <defs>
