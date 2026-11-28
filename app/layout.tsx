@@ -3,24 +3,25 @@ import Providers from '@/components/providers'
 import Header from '@/components/layout/header'
 import Footer from '@/components/layout/footer'
 import { cn } from '@/lib/utils'
-import { Inter, Playfair_Display, Caveat } from 'next/font/google'
+import {
+  Caveat,
+  Bricolage_Grotesque,
+  Nunito
+} from 'next/font/google'
 import SpeedDial from '@/components/SpeedDIal'
 import type { Metadata } from 'next'
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans'
-})
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-serif'
-})
 
 const caveat = Caveat({
   subsets: ['latin'],
   variable: '--font-hand'
 })
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ['latin'],
+  variable: '--font-serif'
+})
+
+const nunito = Nunito({ subsets: ['latin'], variable: '--font-sans' })
 
 export const metadata: Metadata = {
   title: 'Sourav K Sathyan — Senior React Native Developer & Team Lead',
@@ -38,9 +39,9 @@ export default function RootLayout({
       <body
         className={cn(
           'paper-dot-grid flex min-h-screen flex-col font-sans text-foreground antialiased',
-          inter.variable,
-          playfair.variable,
-          caveat.variable
+          caveat.variable,
+          bricolage.variable,
+          nunito.variable
         )}
       >
         <Providers>

@@ -37,6 +37,7 @@ export default function Projects({
                   src={imageUrl}
                   alt={project.title ?? project.slug}
                   fill
+                  unoptimized
                   sizes='(max-width: 768px) 100vw, 33vw'
                   className='object-cover transition-transform duration-300 group-hover:scale-105'
                 />

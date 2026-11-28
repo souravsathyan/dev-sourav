@@ -1,23 +1,44 @@
 import { timelineData } from '@/lib/timelineData'
 import TimelineItem from './timeline-item'
+import { PaperclipDoodle } from '../scrapbook/Doodles'
 
 export default function ExperienceTimeline() {
   return (
     <section className='mt-16 pb-16'>
       <div className='mb-8 flex items-baseline gap-3'>
         <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
-          Work Scrapbook
+          Work Notebook
         </h2>
         <span className='font-hand text-xl text-[#e05a47]'>
-          (experience &amp; milestones)
+          (spiral-bound career notes)
         </span>
       </div>
 
-      <ul className='grid grid-cols-1 gap-8 md:grid-cols-2'>
-        {timelineData.map((item, index) => (
-          <TimelineItem key={item.text} item={item} index={index} />
-        ))}
-      </ul>
+      <div className='ruled-notebook relative rounded-sm pl-12 pr-6 py-8 sm:pl-16'>
+        {/* Red notebook margin line */}
+        <div className='pointer-events-none absolute inset-y-0 left-9 w-[2px] bg-[#f4a698]/60 sm:left-12' />
+
+        {/* Spiral wire rings */}
+        <div
+          aria-hidden='true'
+          className='pointer-events-none absolute -left-2.5 inset-y-6 flex flex-col justify-between'
+        >
+          {Array.from({ length: 9 }).map((_, idx) => (
+            <div
+              key={idx}
+              className='h-3.5 w-6 rounded-full border-2 border-[#4b453d] bg-[#e8e1d3] shadow-sm'
+            />
+          ))}
+        </div>
+
+        <PaperclipDoodle className='absolute -top-5 right-8 h-14 w-8' />
+
+        <ul className='space-y-8'>
+          {timelineData.map((item, index) => (
+            <TimelineItem key={item.text} item={item} index={index} />
+          ))}
+        </ul>
+      </div>
     </section>
   )
 }

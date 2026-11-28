@@ -7,34 +7,33 @@ type ItemProps = {
   index: number
 }
 
-const tapeClasses = ['washi-tape', 'washi-tape-mint', 'washi-tape-coral']
+const stickyColors = [
+  'bg-[#fef9c3]/90 border-[#e6d594]',
+  'bg-[#fffdf8]/95 border-[#dfd7c8]',
+  'bg-[#e6f6ee]/90 border-[#b7e0cb]',
+  'bg-[#fdece8]/90 border-[#f0c2b8]'
+]
 
 const TimelineItem = ({ item, index }: ItemProps) => {
-  const isEven = index % 2 === 0
-  const tapeClass = tapeClasses[index % tapeClasses.length]
+  const cardBg = stickyColors[index % stickyColors.length]
 
   return (
     <li
       className={cn(
-        'paper-card relative rounded-sm p-6 transition-transform duration-200 hover:rotate-0',
-        isEven ? '-rotate-1' : 'rotate-1'
+        'relative rounded-sm border p-5 shadow-sm transition-transform hover:-translate-y-0.5',
+        cardBg
       )}
     >
-      <div
-        className={cn(
-          'absolute -top-3 left-8 h-5 w-20 -rotate-3',
-          tapeClass
-        )}
-      />
-
       <div className='flex flex-wrap items-start justify-between gap-2'>
         <div>
           <h3 className='font-serif text-xl font-bold text-[#1f1d1a]'>
             {item.text}
           </h3>
-          <p className='text-sm font-medium text-[#e05a47]'>{item.position}</p>
+          <p className='text-sm font-semibold text-[#e05a47]'>
+            {item.position}
+          </p>
         </div>
-        <span className='rounded-sm border border-[#d8cfc0] bg-[#faf6ee] px-2.5 py-0.5 font-hand text-base text-[#5a534a]'>
+        <span className='rounded-sm border border-[#d8cfc0] bg-[#fffdf8] px-2.5 py-0.5 font-hand text-base text-[#5a534a]'>
           {item.startDate} – {item.endDate}
         </span>
       </div>
@@ -45,7 +44,7 @@ const TimelineItem = ({ item, index }: ItemProps) => {
       </p>
 
       {item.achievement && (
-        <ul className='mt-4 list-disc space-y-1.5 pl-4 text-sm text-[#4b453d]'>
+        <ul className='mt-3 list-disc space-y-1 pl-4 text-sm text-[#3b352d]'>
           {item.achievement.map((ach, achIndex) => (
             <li key={achIndex}>{ach}</li>
           ))}
@@ -57,7 +56,7 @@ const TimelineItem = ({ item, index }: ItemProps) => {
           {item.skills.map((skill, skillIndex) => (
             <span
               key={skillIndex}
-              className='rounded-sm border border-[#d8cfc0] bg-[#fef9eb] px-2 py-0.5 text-xs font-medium text-[#4b453d]'
+              className='rounded-full border border-[#d8cfc0] bg-[#fffdf8] px-2.5 py-0.5 text-xs font-medium text-[#3b352d]'
             >
               {skill}
             </span>

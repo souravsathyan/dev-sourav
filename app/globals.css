@@ -9,10 +9,6 @@
   font-style: normal;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
@@ -171,4 +167,80 @@ body {
   border-left: 1px dashed rgba(153, 59, 43, 0.25);
   border-right: 1px dashed rgba(153, 59, 43, 0.25);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ruled-notebook {
+  background-color: #fffdf8;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(147, 197, 253, 0.45) 31px,
+    rgba(147, 197, 253, 0.45) 32px
+  );
+  border: 1px solid #dfd7c8;
+  box-shadow: 4px 6px 0px rgba(45, 38, 28, 0.08);
+}
+
+.sticker-diecut {
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 10px rgba(31, 29, 26, 0.16),
+    0 1px 2px rgba(31, 29, 26, 0.12);
+}
+
+@keyframes doodle-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes doodle-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+.animate-doodle-float {
+  animation: doodle-float 4.5s ease-in-out infinite;
+}
+
+.animate-doodle-float-slow {
+  animation: doodle-float 6s ease-in-out infinite reverse;
+}
+
+.animate-doodle-twinkle {
+  animation: doodle-twinkle 3.2s ease-in-out infinite;
+}
+
+.torn-paper-top {
+  clip-path: polygon(
+    0% 6px,
+    4% 0px,
+    9% 5px,
+    14% 1px,
+    20% 6px,
+    26% 0px,
+    33% 5px,
+    40% 1px,
+    47% 6px,
+    54% 0px,
+    61% 5px,
+    68% 1px,
+    75% 6px,
+    82% 0px,
+    89% 5px,
+    95% 1px,
+    100% 5px,
+    100% 100%,
+    0% 100%
+  );
 }
