@@ -159,7 +159,7 @@ export default function SkillsList() {
         <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
           Sticker Sheet
         </h2>
-        <span className='font-hand text-xl text-[#e05a47]'>
+        <span className='hidden font-hand text-xl text-[#e05a47] md:inline'>
           (drag any sticker around!)
         </span>
       </div>

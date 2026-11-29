@@ -82,18 +82,29 @@ export default function HeaderPaperPlane() {
         />
 
         <g
-          transform={`translate(${planePos.x - 16}, ${planePos.y - 16}) rotate(${planePos.angle} 16 16)`}
+          transform={`translate(${planePos.x - 19}, ${planePos.y - 18}) rotate(${planePos.angle} 19 18)`}
+          style={{ filter: 'drop-shadow(1px 3px 2px rgba(31, 29, 26, 0.18))' }}
         >
+          {/* Far wing peeking slightly above */}
           <path
-            d='M4 8 L30 16 L4 24 L9 16 Z'
-            fill='#fffdf8'
+            d='M9 11 L38 18 L12 14 Z'
+            fill='#efe5d3'
             stroke='#1f1d1a'
-            strokeWidth='1.8'
+            strokeWidth='1.3'
             strokeLinejoin='round'
           />
+          {/* Near main horizontal wing (side-profile) */}
           <path
-            d='M30 16 L9 16 L7 21 L12 17'
-            fill='#fdece8'
+            d='M4 13 L38 18 L7 18 Z'
+            fill='#fffdf8'
+            stroke='#1f1d1a'
+            strokeWidth='1.5'
+            strokeLinejoin='round'
+          />
+          {/* Triangular underside keel / grip */}
+          <path
+            d='M7 18 L38 18 L13 28 Z'
+            fill='#d6c7b0'
             stroke='#1f1d1a'
             strokeWidth='1.5'
             strokeLinejoin='round'

@@ -62,12 +62,12 @@ function ContactForm() {
       <PaperclipDoodle className='absolute -top-5 left-44 hidden h-12 w-7 sm:block' />
 
       {/* Postcard Header + Stamp */}
-      <div className='mb-6 flex items-start justify-between gap-4 border-b border-dashed border-[#d8cfc0] pb-5'>
-        <div>
+      <div className='mb-6 flex items-start justify-between gap-3 border-b border-dashed border-[#d8cfc0] pb-5'>
+        <div className='min-w-0'>
           <p className='font-hand text-2xl text-[#1f1d1a]'>
             To: Sourav K Sathyan
           </p>
-          <p className='text-xs text-[#6b655d]'>
+          <p className='break-all text-xs text-[#6b655d]'>
             Thrissur, Kerala · souravksathyan2@gmail.com
           </p>
         </div>

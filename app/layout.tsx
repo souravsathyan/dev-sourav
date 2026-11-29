@@ -26,7 +26,21 @@ const nunito = Nunito({ subsets: ['latin'], variable: '--font-sans' })
 export const metadata: Metadata = {
   title: 'Sourav K Sathyan — Senior React Native Developer & Team Lead',
   description:
-    'Scrapbook portfolio of Sourav K Sathyan, Senior React Native Developer and Team Lead based in Kerala, India.'
+    'Scrapbook portfolio of Sourav K Sathyan, Senior React Native Developer and Team Lead based in Kerala, India.',
+  openGraph: {
+    title: 'Sourav K Sathyan — Senior React Native Developer & Team Lead',
+    description:
+      'Leading mobile engineering teams across iOS & Android. React Native, TypeScript, TanStack Query, and AI-assisted workflows.',
+    type: 'website',
+    images: ['/images/authors/anime-avatar.jpg']
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sourav K Sathyan — Senior React Native Developer & Team Lead',
+    description:
+      'Scrapbook portfolio of Sourav K Sathyan, Senior React Native Developer and Team Lead.',
+    images: ['/images/authors/anime-avatar.jpg']
+  }
 }
 
 export default function RootLayout({
@@ -38,7 +52,7 @@ export default function RootLayout({
     <html lang='en'>
       <body
         className={cn(
-          'paper-dot-grid flex min-h-screen flex-col font-sans text-foreground antialiased',
+          'paper-dot-grid flex min-h-screen flex-col overflow-x-hidden font-sans text-foreground antialiased',
           caveat.variable,
           bricolage.variable,
           nunito.variable

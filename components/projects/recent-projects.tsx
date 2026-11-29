@@ -14,8 +14,8 @@ export default async function RecentProjects() {
   return (
     <section className='mt-12 pb-16'>
       <div>
-        <div className='mb-8 flex items-baseline justify-between gap-3'>
-          <div className='flex items-baseline gap-3'>
+        <div className='mb-8 flex items-end justify-between gap-3 sm:items-baseline'>
+          <div className='flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3'>
             <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
               Pinned Projects
             </h2>

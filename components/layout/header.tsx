@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Cross1Icon, HamburgerMenuIcon } from '@radix-ui/react-icons'
+import { Cross1Icon } from '@radix-ui/react-icons'
 import { cn } from '@/lib/utils'
 import { SquiggleUnderline } from '../scrapbook/Doodles'
 import HeaderPaperPlane from '../scrapbook/HeaderPaperPlane'
@@ -82,15 +82,33 @@ function Header() {
             })}
           </ul>
 
-          {/* Mobile drawer toggle */}
+          {/* Mobile drawer toggle (minimal 2-line ink icon) */}
           <button
             type='button'
             onClick={openDrawer}
             aria-label='Open navigation menu'
             aria-expanded={drawerOpen}
-            className='rounded-sm border border-[#d8cfc0] bg-[#fffdf8] p-2 text-[#1f1d1a] shadow-sm transition-transform active:scale-95 sm:hidden'
+            className='p-1.5 text-[#1f1d1a] focus:outline-none sm:hidden'
           >
-            <HamburgerMenuIcon className='h-5 w-5' />
+            <svg
+              viewBox='0 0 24 24'
+              fill='none'
+              className='h-6 w-6'
+              aria-hidden='true'
+            >
+              <path
+                d='M4 9 H20'
+                stroke='#1f1d1a'
+                strokeWidth='2.2'
+                strokeLinecap='round'
+              />
+              <path
+                d='M8 15 H20'
+                stroke='#1f1d1a'
+                strokeWidth='2.2'
+                strokeLinecap='round'
+              />
+            </svg>
           </button>
         </nav>
         <HeaderPaperPlane />

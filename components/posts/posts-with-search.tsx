@@ -21,20 +21,20 @@ export default function PostsWithSearch({ posts }: { posts: PostMetadata[] }) {
 
   return (
     <div>
-      <div className='mb-12 flex items-center gap-3'>
+      <div className='mb-10 flex items-center gap-3'>
         <Input
           type='text'
-          placeholder='search posts...'
-          className='h-9 w-full sm:w-1/2'
+          placeholder='Search field notes...'
+          className='h-10 w-full border-[#d8cfc0] bg-[#fffdf8] text-[#1f1d1a] placeholder:text-[#7c7469] focus-visible:ring-[#e05a47] sm:w-1/2'
           value={query}
           onChange={e => setQuery(e.target.value)}
         />
         {isFiltered && (
           <Button
             size='sm'
-            variant='secondary'
+            variant='outline'
             onClick={resetFilter}
-            className='h-8 px-2 lg:px-3'
+            className='h-10 border-[#d8cfc0] bg-[#fef3c7] px-3 text-[#1f1d1a] hover:bg-[#fde68a]'
           >
             Reset <Cross2Icon className='ml-2 h-4 w-4' />
           </Button>

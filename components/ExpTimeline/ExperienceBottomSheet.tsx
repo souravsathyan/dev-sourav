@@ -69,7 +69,7 @@ export default function ExperienceBottomSheet({ item, index, onClose }: Props) {
             animate={{ y: 0 }}
             exit={{ y: '100%' }}
             transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            className='paper-dot-grid relative z-10 max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border-x-2 border-t-2 border-[#1f1d1a] p-6 pb-10 shadow-2xl sm:p-8'
+            className='paper-dot-grid relative z-10 max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border-x-2 border-t-2 border-[#1f1d1a] p-4 pb-8 shadow-2xl sm:p-8 sm:pb-10'
           >
             {/* Top drag handle & close */}
             <div className='mb-6 flex items-center justify-between'>
@@ -177,9 +177,9 @@ export default function ExperienceBottomSheet({ item, index, onClose }: Props) {
 
             {/* All achievements on ruled paper */}
             {item.achievement && item.achievement.length > 0 && (
-              <div className='ruled-notebook relative mt-6 rounded-sm py-8 pl-12 pr-6'>
+              <div className='ruled-notebook relative mt-6 rounded-sm py-8 pl-10 pr-4 sm:pl-12 sm:pr-6'>
                 <PaperclipDoodle className='absolute -top-4 right-5 h-10 w-6' />
-                <div className='pointer-events-none absolute inset-y-0 left-8 w-[2px] bg-[#f4a698]/60' />
+                <div className='pointer-events-none absolute inset-y-0 left-7 w-[2px] bg-[#f4a698]/60 sm:left-8' />
                 <h4 className='font-hand text-xl font-bold leading-[32px] text-[#1f1d1a]'>
                   Key Highlights &amp; Impact
                 </h4>

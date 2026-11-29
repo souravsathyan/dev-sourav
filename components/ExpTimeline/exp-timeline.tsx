@@ -17,7 +17,7 @@ export default function ExperienceTimeline() {
 
   return (
     <section className='mt-16 pb-16'>
-      <div className='mb-8 flex flex-wrap items-baseline gap-3'>
+      <div className='mb-8 flex flex-col items-start gap-0.5 sm:flex-row sm:items-baseline sm:gap-3'>
         <h2 className='font-serif text-3xl font-bold text-[#1f1d1a]'>
           Work Notebook
         </h2>

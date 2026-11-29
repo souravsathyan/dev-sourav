@@ -90,12 +90,12 @@ const SpeedDial = () => {
                 exit='exit'
                 className='group relative flex items-center'
               >
-                <span className='absolute right-12 mr-2 rounded bg-slate-900 px-2 py-1 text-sm text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100'>
+                <span className='absolute right-14 mr-2 rounded-sm border border-[#d8cfc0] bg-[#fef3c7] px-2.5 py-1 font-hand text-sm font-bold text-[#1f1d1a] opacity-0 shadow-sm transition-opacity duration-200 group-hover:opacity-100'>
                   {action.label}
                 </span>
                 <button
                   onClick={() => action.onClick(action.content)}
-                  className='rounded-full bg-slate-800 p-3 text-slate-50 shadow-lg hover:bg-slate-600 focus:outline-none dark:bg-slate-50 dark:text-slate-800 dark:hover:bg-slate-400'
+                  className='rounded-full border-2 border-[#1f1d1a] bg-[#fffdf8] p-3 text-[#1f1d1a] shadow-[2px_3px_0px_#1f1d1a] transition-transform hover:-translate-y-0.5 hover:bg-[#fef3c7] focus:outline-none'
                   aria-label={action.label}
                 >
                   {action.icon}
@@ -110,10 +110,10 @@ const SpeedDial = () => {
         onClick={() => setIsOpen(!isOpen)}
         variants={fabVariants}
         animate={isOpen ? 'open' : 'closed'}
-        className='rounded-full bg-slate-800 p-4 text-slate-50 shadow-lg hover:bg-slate-600 focus:outline-none dark:bg-slate-50 dark:text-slate-800 dark:hover:bg-slate-400'
+        className='rounded-full border-2 border-[#1f1d1a] bg-[#e05a47] p-3.5 text-[#fffdf8] shadow-[3px_4px_0px_#1f1d1a] transition-transform hover:-translate-y-0.5 focus:outline-none'
         aria-label='Toggle speed dial'
       >
-        <ExternalLinkIcon className='h-6 w-6' />
+        <ExternalLinkIcon className='h-5 w-5' />
       </motion.button>
     </div>
   )
