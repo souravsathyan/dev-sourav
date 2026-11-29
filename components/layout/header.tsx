@@ -8,6 +8,7 @@ import { Cross1Icon } from '@radix-ui/react-icons'
 import { cn } from '@/lib/utils'
 import { SquiggleUnderline } from '../scrapbook/Doodles'
 import HeaderPaperPlane from '../scrapbook/HeaderPaperPlane'
+import PortfolioAssistant from '../scrapbook/PortfolioAssistant'
 
 const navItems = [
   { href: '/', label: 'Home' },
@@ -19,6 +20,7 @@ const navItems = [
 function Header() {
   const pathname = usePathname()
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const [assistantOpen, setAssistantOpen] = useState(false)
 
   useEffect(() => {
     setDrawerOpen(false)
@@ -35,6 +37,11 @@ function Header() {
 
   const openDrawer = () => setDrawerOpen(true)
   const closeDrawer = () => setDrawerOpen(false)
+  const openAssistant = () => {
+    setDrawerOpen(false)
+    setAssistantOpen(true)
+  }
+  const closeAssistant = () => setAssistantOpen(false)
 
   return (
     <>
@@ -48,68 +55,90 @@ function Header() {
             <SquiggleUnderline className='absolute -bottom-1 left-0 h-2 w-full' />
           </Link>
 
-          {/* Desktop nav */}
-          <ul className='hidden items-center gap-6 text-sm font-medium sm:flex'>
-            {navItems.map(item => {
-              const isActive =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname.startsWith(item.href)
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      'relative inline-flex items-center justify-center px-3 py-1 transition-colors',
-                      isActive
-                        ? 'font-bold text-[#1f1d1a]'
-                        : 'text-[#6b655d] hover:text-[#1f1d1a]'
-                    )}
-                  >
-                    {isActive && (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src='/Doodle/Circle.png'
-                        alt=''
-                        aria-hidden='true'
-                        className='pointer-events-none absolute -inset-x-2 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+16px)] object-fill opacity-85'
-                      />
-                    )}
-                    <span className='relative z-10'>{item.label}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
+          {/* Desktop nav + Ask AI button */}
+          <div className='hidden items-center gap-6 sm:flex'>
+            <ul className='flex items-center gap-6 text-sm font-medium'>
+              {navItems.map(item => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(item.href)
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        'relative inline-flex items-center justify-center px-3 py-1 transition-colors',
+                        isActive
+                          ? 'font-bold text-[#1f1d1a]'
+                          : 'text-[#6b655d] hover:text-[#1f1d1a]'
+                      )}
+                    >
+                      {isActive && (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src='/Doodle/Circle.png'
+                          alt=''
+                          aria-hidden='true'
+                          className='pointer-events-none absolute -inset-x-2 -inset-y-1.5 h-[calc(100%+12px)] w-[calc(100%+16px)] object-fill opacity-85'
+                        />
+                      )}
+                      <span className='relative z-10'>{item.label}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
 
-          {/* Mobile drawer toggle (minimal 2-line ink icon) */}
-          <button
-            type='button'
-            onClick={openDrawer}
-            aria-label='Open navigation menu'
-            aria-expanded={drawerOpen}
-            className='p-1.5 text-[#1f1d1a] focus:outline-none sm:hidden'
-          >
-            <svg
-              viewBox='0 0 24 24'
-              fill='none'
-              className='h-6 w-6'
-              aria-hidden='true'
+            <button
+              type='button'
+              onClick={openAssistant}
+              className='inline-flex items-center gap-1.5 rounded-full border border-[#1f1d1a] bg-[#fef3c7] px-3.5 py-1 text-xs font-bold text-[#1f1d1a] shadow-[2px_2px_0px_#1f1d1a] transition-transform hover:-translate-y-0.5'
             >
-              <path
-                d='M4 9 H20'
-                stroke='#1f1d1a'
-                strokeWidth='2.2'
-                strokeLinecap='round'
-              />
-              <path
-                d='M8 15 H20'
-                stroke='#1f1d1a'
-                strokeWidth='2.2'
-                strokeLinecap='round'
-              />
-            </svg>
-          </button>
+              <span>Ask AI</span>
+              <span className='text-[#e05a47]'>✦</span>
+            </button>
+          </div>
+
+          {/* Mobile: Ask AI + minimal 2-line ink icon */}
+          <div className='flex items-center gap-3 sm:hidden'>
+            <button
+              type='button'
+              onClick={openAssistant}
+              className='inline-flex items-center gap-1 rounded-full border border-[#1f1d1a] bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#1f1d1a] shadow-[2px_2px_0px_#1f1d1a]'
+            >
+              <span>Ask AI</span>
+              <span className='text-[#e05a47]'>✦</span>
+            </button>
+
+            <button
+              type='button'
+              onClick={openDrawer}
+              aria-label='Open navigation menu'
+              aria-expanded={drawerOpen}
+              className='p-1.5 text-[#1f1d1a] focus:outline-none'
+            >
+              <svg
+                viewBox='0 0 24 24'
+                fill='none'
+                className='h-6 w-6'
+                aria-hidden='true'
+              >
+                <path
+                  d='M4 9 H20'
+                  stroke='#1f1d1a'
+                  strokeWidth='2.2'
+                  strokeLinecap='round'
+                />
+                <path
+                  d='M8 15 H20'
+                  stroke='#1f1d1a'
+                  strokeWidth='2.2'
+                  strokeLinecap='round'
+                />
+              </svg>
+            </button>
+          </div>
         </nav>
         <HeaderPaperPlane />
       </header>
@@ -194,6 +223,8 @@ function Header() {
           </div>
         )}
       </AnimatePresence>
+
+      <PortfolioAssistant open={assistantOpen} onClose={closeAssistant} />
     </>
   )
 }

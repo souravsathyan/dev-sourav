@@ -49,7 +49,7 @@ export default function HeaderPaperPlane() {
   return (
     <div
       aria-hidden='true'
-      className='pointer-events-none absolute inset-x-0 top-full z-40 h-9 overflow-visible'
+      className='pointer-events-none absolute inset-x-0 top-full z-40 hidden h-9 overflow-visible md:block'
     >
       <svg
         viewBox='0 0 1440 36'
@@ -82,33 +82,35 @@ export default function HeaderPaperPlane() {
         />
 
         <g
-          transform={`translate(${planePos.x - 19}, ${planePos.y - 18}) rotate(${planePos.angle} 19 18)`}
+          transform={`translate(${planePos.x - 16}, ${planePos.y - 14}) rotate(${planePos.angle} 16 14)`}
           style={{ filter: 'drop-shadow(1px 3px 2px rgba(31, 29, 26, 0.18))' }}
         >
-          {/* Far wing peeking slightly above */}
-          <path
-            d='M9 11 L38 18 L12 14 Z'
-            fill='#efe5d3'
-            stroke='#1f1d1a'
-            strokeWidth='1.3'
-            strokeLinejoin='round'
-          />
-          {/* Near main horizontal wing (side-profile) */}
-          <path
-            d='M4 13 L38 18 L7 18 Z'
-            fill='#fffdf8'
-            stroke='#1f1d1a'
-            strokeWidth='1.5'
-            strokeLinejoin='round'
-          />
-          {/* Triangular underside keel / grip */}
-          <path
-            d='M7 18 L38 18 L13 28 Z'
-            fill='#d6c7b0'
-            stroke='#1f1d1a'
-            strokeWidth='1.5'
-            strokeLinejoin='round'
-          />
+          <g transform='scale(0.55) rotate(38 28 24) translate(-1209.722 -1357.465)'>
+            <path
+              d='M1224.729,1387.963v16.4l26.032-28.734Z'
+              fill='#d1d3d4'
+              stroke='#231f20'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth='4'
+            />
+            <path
+              d='M1228.118,1390.522l37.479-30.686-17.1,45.207Z'
+              fill='#ffffff'
+              stroke='#231f20'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth='4'
+            />
+            <path
+              d='M1211.722,1378.673l16.4,11.712,37.479-30.92Z'
+              fill='#ffffff'
+              stroke='#231f20'
+              strokeLinecap='round'
+              strokeLinejoin='round'
+              strokeWidth='4'
+            />
+          </g>
         </g>
       </svg>
     </div>
