@@ -90,6 +90,14 @@ function Header() {
               })}
             </ul>
 
+            <Link
+              href='/arcade'
+              className='inline-flex items-center gap-1.5 rounded-full border border-[#1f1d1a] bg-[#0b0c10] px-3.5 py-1 text-xs font-bold text-[#00f5d4] shadow-[2px_2px_0px_#1f1d1a] transition-transform hover:-translate-y-0.5'
+            >
+              <span>Arcade</span>
+              <span aria-hidden='true'>👾</span>
+            </Link>
+
             <button
               type='button'
               onClick={openAssistant}
@@ -100,8 +108,16 @@ function Header() {
             </button>
           </div>
 
-          {/* Mobile: Ask AI + minimal 2-line ink icon */}
-          <div className='flex items-center gap-3 sm:hidden'>
+          {/* Mobile: Arcade + Ask AI + minimal 2-line ink icon */}
+          <div className='flex items-center gap-2 sm:hidden'>
+            <Link
+              href='/arcade'
+              aria-label='Open retro arcade'
+              className='inline-flex items-center gap-1 rounded-full border border-[#1f1d1a] bg-[#0b0c10] px-2.5 py-1 text-xs font-bold text-[#00f5d4] shadow-[2px_2px_0px_#1f1d1a]'
+            >
+              <span>Arcade</span>
+            </Link>
+
             <button
               type='button'
               onClick={openAssistant}
